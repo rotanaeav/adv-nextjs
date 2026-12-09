@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -22,9 +21,6 @@ export function SocialLoginCard() {
     <Card className="w-full max-w-sm">
       <CardHeader className="text-center">
         <CardTitle className="text-xl">Sign in</CardTitle>
-        <CardDescription>
-          Choose a social provider to continue to your profile
-        </CardDescription>
       </CardHeader>
 
       <CardContent className="flex flex-col gap-3">

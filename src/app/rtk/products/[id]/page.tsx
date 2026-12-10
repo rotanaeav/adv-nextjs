@@ -72,5 +72,29 @@ async function ProductContent({ params }: ProductPageProps) {
     notFound();
   }
 
-  return <SingleProductCardComponentRTK id={id} initialProduct={product} />;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    image: product.images?.length ? product.images : product.thumbnail,
+    category: product.category,
+    offers: {
+      "@type": "Offer",
+      url: `${siteConfig.url}/rtk/products/${id}`,
+      priceCurrency: "USD",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <SingleProductCardComponentRTK id={id} initialProduct={product} />
+    </>
+  );
 }

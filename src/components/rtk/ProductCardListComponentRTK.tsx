@@ -1,17 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useGetAllProductsQuery } from "@/lib/services/ecommerce";
 
 export default function ProductCardListComponentRTK() {
   const { data, isLoading, isError } = useGetAllProductsQuery();
 
-  if (isLoading) return <h1>Loading ...</h1>;
-  if (isError || !data) return <h1>Error....</h1>;
+  if (isLoading) return <h1 className="p-6 text-xl">Loading ...</h1>;
+  if (isError || !data) return <h1 className="p-6 text-xl">Error....</h1>;
 
   return (
-    <section className="mx-auto max-w-6xl p-6">
-      <h1 className="mb-6 text-2xl font-bold text-zinc-900">Products</h1>
+    <section className="mx-auto max-w-6xl p-6 text-base">
+      <h1 className="mb-6 text-3xl font-bold text-zinc-900">Products</h1>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {data.products.map((product) => (
           <Link
@@ -21,13 +22,15 @@ export default function ProductCardListComponentRTK() {
           >
             {product.thumbnail ? (
               <div className="relative aspect-4/3 w-full overflow-hidden bg-zinc-100">
-                <img
+                <Image
                   src={product.thumbnail}
                   alt={product.title}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 {product.category && (
-                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-zinc-700 backdrop-blur-sm">
+                  <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-base font-medium text-zinc-700 backdrop-blur-sm">
                     {product.category}
                   </span>
                 )}
@@ -36,7 +39,7 @@ export default function ProductCardListComponentRTK() {
 
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
-                <h2 className="line-clamp-2 text-base font-semibold text-zinc-900">
+                <h2 className="line-clamp-2 text-lg font-semibold text-zinc-900">
                   {product.title}
                 </h2>
                 {typeof product.price === "number" && (
@@ -45,7 +48,7 @@ export default function ProductCardListComponentRTK() {
                   </p>
                 )}
               </div>
-              <span className="mt-4 text-sm font-medium text-zinc-600 group-hover:text-zinc-900">
+              <span className="mt-4 text-base font-medium text-zinc-600 group-hover:text-zinc-900">
                 View details →
               </span>
             </div>
